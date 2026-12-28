@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Poyga — 3D Online Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">TP</span><div><strong>TURBO</strong><small>POYGA</small></div></div>
+      <nav class="tabs" aria-label="Bosh menyu">
+        <button class="tab active" data-view="race">POYGA</button>
+        <button class="tab" data-view="garage">GARAJ <span id="garageCount">1/15</span></button>
+      </nav>
+      <button id="multiplayerBtn" class="multiplayer-btn" type="button"><span class="online-dot"></span> DO‘STLAR BILAN</button>
+      <div class="wallet"><span class="coin">●</span><strong id="coins">50 000</strong></div>
+    </header>
+
+    <div id="lobbyModal" class="lobby-modal hidden">
+      <div class="lobby-card">
+        <button id="closeLobby" class="lobby-close" type="button">×</button>
+        <p class="eyebrow">ONLINE XONA</p>
+        <h2>Do‘stlar bilan poyga</h2>
+        <div class="lobby-actions">
+          <button id="createRoom" class="primary-btn" type="button">XONA YARATISH</button>
+          <div class="join-row"><input id="roomCode" maxlength="6" placeholder="XONA KODI" aria-label="Xona kodi"><button id="joinRoom" type="button">ULANISH</button></div>
+        </div>
+        <div class="room-info hidden" id="roomInfo">
+          <div><small>XONA KODI</small><strong id="roomCodeText">----</strong></div>
+          <div><small>O‘YINCHILAR</small><strong id="playerCount">1</strong></div>
+        </div>
+        <div id="lobbyPlayers" class="lobby-players"></div>
+      </div>
+    </div>
+
+    <section id="raceView" class="view active">
+      <div class="race-layout">
+        <aside class="race-card">
+          <p class="eyebrow">TANLANGAN MUSOBAQA</p>
+          <h1>Shahar kechasi</h1>
+          <div class="track-preview">
+            <div class="preview-road"><span></span><span></span><span></span></div>
+            <div class="track-glow"></div>
+          </div>
+          <div class="race-info">
+            <div><small>MASOFA</small><strong>2.4 KM</strong></div>
+            <div><small>MUKOFOT</small><strong class="gold">10 000</strong></div>
+            <div><small>RAQIBLAR</small><strong>5 TA</strong></div>
+          </div>
+          <button id="startRace" class="primary-btn">POYGANI BOSHLASH <span>›</span></button>
+        </aside>
+
+        <div class="track-panel">
+          <canvas id="raceCanvas" width="900" height="560"></canvas>
+          <div id="countdown" class="countdown"></div>
+          <div class="hud">
+            <div class="hud-left"><small>POZITSIYA</small><strong><span id="position">1</span>/6</strong></div>
+            <div class="hud-right"><small>MASHINA</small><strong id="speed">0 KM/S</strong></div>
+          </div>
+          <div id="progressBar" class="progress-bar"><span></span></div>
+          <div id="resultModal" class="modal hidden">
+            <div class="modal-card">
+              <p id="resultEyebrow">POYGA TUGADI</p>
+              <h2 id="resultTitle">G‘alaba!</h2>
+              <div id="resultReward" class="reward">+10 000 <span class="coin">●</span></div>
+              <button id="againBtn" class="primary-btn">YANA POYGA</button>
+              <button id="garageBtn" class="text-btn">Garajga o‘tish</button>
+            </div>
+          </div>
+          <div id="nitroHud" class="nitro-hud"><small>NITRO</small><div><span id="nitroFill"></span></div></div>
+          <div class="race-badges"><span>SPACE — TURBO</span><span>WASD / KO‘RSATKICH</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="garageView" class="view">
+      <div class="garage-head"><div><p class="eyebrow">MASHINALAR KO‘LLAMI</p><h1>Garaj</h1></div><div class="garage-balance"><span class="coin">●</span><strong id="garageCoins">50 000</strong></div></div>
+      <div id="carGrid" class="car-grid"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
